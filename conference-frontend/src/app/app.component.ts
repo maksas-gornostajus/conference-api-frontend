@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule} from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { SessionCreate, SessionResponse} from './core/models/session.model';
 import { mockSessions, mockTracks } from './core/mock/mock-data';
 import { SessionListState } from './core/models/ui-state.model';
@@ -14,7 +14,7 @@ export class AppComponent {
   title = 'Conference Planner';
   state:  SessionListState = { status: 'loaded', sessions: mockSessions};
   draft: SessionCreate = { title: ''};
-  addSession() {
+  addSession(form: NgForm) {
     if (this.state.status !== 'loaded') {
       return;
     }
@@ -31,6 +31,6 @@ export class AppComponent {
       speakers: [],
     };
     this.state.sessions.push(nauja);
-    this.draft = {title: ''};
+    form.resetForm({ title: '' });
   }
 }
