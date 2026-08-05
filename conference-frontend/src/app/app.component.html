@@ -1,3 +1,18 @@
 <main>
   <h1>{{ title }}</h1>
+  @if (state.status === 'loaded') {
+    <ul>
+      @for (session of state.sessions; track session.id) {
+        <li>{{ session.title}} - {{ session.track.name}} </li>
+      }
+    </ul>
+  }
+  <h2>Nauja sesija</h2>
+  <input name="title" [(ngModel)]="draft.title" required #titleField="ngModel"/>
+  @if (titleField.invalid && titleField.touched) {
+    <p>Reikia pavadinimo</p>
+  }
+  <button type="button" (click) ="addSession()" [disabled]="titleField.invalid">Pridet</button>
+
+  
 </main>
