@@ -1,0 +1,8 @@
+  <h2>Nauja sesija</h2>
+  <form #sessionForm="ngForm" (ngSubmit)="submit(sessionForm)">
+    <input name="title" [(ngModel)]="draft.title" required #titleField="ngModel"/>
+    @if (titleField.invalid && titleField.touched) {
+      <p>Reikia pavadinimo</p>
+    }
+    <button type="submit" [disabled]="sessionForm.invalid">Pridet</button>
+  </form>
