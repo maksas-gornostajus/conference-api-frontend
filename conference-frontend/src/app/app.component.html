@@ -1,20 +1,10 @@
 <main>
   <h1>{{ title }}</h1>
-  @if (state.status === 'loaded') {
-    <ul>
-      @for (session of state.sessions; track session.id) {
-        <li>{{ session.title}} - {{ session.track.name}} </li>
-      }
-    </ul>
-  }
-  <h2>Nauja sesija</h2>
-  <form #sessionForm="ngForm" (ngSubmit)="addSession(sessionForm)">
-    <input name="title" [(ngModel)]="draft.title" required #titleField="ngModel"/>
-    @if (titleField.invalid && titleField.touched) {
-      <p>Reikia pavadinimo</p>
+  @if (state(); as currentState) {
+    @if (currentState.status === 'loaded') {
+      <app-session-list [sessions]="currentState.sessions"/>
     }
-    <button type="submit" [disabled]="sessionForm.invalid">Pridet</button>
-  </form>
-
+  }
+  <app-session-form (create)="addSession($event)"/>
   
 </main>
