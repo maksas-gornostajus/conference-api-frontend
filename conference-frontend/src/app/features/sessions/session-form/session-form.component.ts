@@ -1,6 +1,6 @@
 import { Component, output } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { SessionCreate} from '../../../core/models/session.model';
+import { SessionCreate } from '../../../core/models/session.model';
 
 @Component({
   selector: 'app-session-form',
@@ -15,5 +15,4 @@ export class SessionFormComponent {
     this.create.emit(this.draft);
     form.resetForm({ title: '' });
   }
-  
 }
