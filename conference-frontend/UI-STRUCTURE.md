@@ -11,7 +11,11 @@
     (create) event │           │ [sessions] input
                    │           ▼
      SessionFormComponent    SessionListComponent
-     (collects input)        (renders list)
+     (collects input)        (renders list, owns #emptyMessage template)
+                               │ [session] + [emptyMessage] (TemplateRef) inputs
+                               ▼
+                             SessionCardComponent
+                             (renders one session)
 ```
 
 ```
