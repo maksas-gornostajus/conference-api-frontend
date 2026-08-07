@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { SessionCreate } from './core/models/session.model';
+import { SessionDraftService } from './core/services/session-draft.service';
 import { SessionsService } from './core/services/sessions.service';
 import { SessionFormComponent } from './features/sessions/session-form/session-form.component';
 import { SessionListComponent } from './features/sessions/session-list/session-list.component';
@@ -12,11 +12,9 @@ import { SessionListComponent } from './features/sessions/session-list/session-l
 })
 export class AppComponent {
   private readonly sessionsService = inject(SessionsService);
+  private readonly draftService = inject(SessionDraftService);
 
   title = 'Conference Planner';
   state = this.sessionsService.state;
-
-  addSession(draft: SessionCreate) {
-    this.sessionsService.addSession(draft);
-  }
+  hasDraft = this.draftService.hasDraft;
 }

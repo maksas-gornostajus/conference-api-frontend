@@ -1,6 +1,6 @@
 <h2>New session</h2>
 <form #sessionForm="ngForm" (ngSubmit)="submit(sessionForm)">
-  <input name="title" [(ngModel)]="draft.title" required #titleField="ngModel"/>
+  <input name="title" [ngModel]="draft().title" (ngModelChange)="updateTitle($event)" required #titleField="ngModel"/>
   @if (titleField.invalid && titleField.touched) {
     <p>Title is required</p>
   }

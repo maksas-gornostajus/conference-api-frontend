@@ -4,5 +4,8 @@
   @if (currentState.status === 'loaded') {
     <app-session-list [sessions]="currentState.sessions"/>
   }
-  <app-session-form (create)="addSession($event)"/>
+  @if (hasDraft()) {
+    <p>Unsaved session draft</p>
+  }
+  <app-session-form />
 </main>

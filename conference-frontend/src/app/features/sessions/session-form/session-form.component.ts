@@ -1,6 +1,7 @@
-import { Component, output } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { SessionCreate } from '../../../core/models/session.model';
+import { SessionDraftService } from '../../../core/services/session-draft.service';
+import { SessionsService } from '../../../core/services/sessions.service';
 
 @Component({
   selector: 'app-session-form',
@@ -8,11 +9,18 @@ import { SessionCreate } from '../../../core/models/session.model';
   imports: [FormsModule],
 })
 export class SessionFormComponent {
-  draft: SessionCreate = { title: ''};
-  create = output<SessionCreate>();
+  private readonly draftService = inject(SessionDraftService);
+  private readonly sessionsService = inject(SessionsService);
+
+  draft = this.draftService.draft;
+
+  updateTitle(title: string) {
+    this.draftService.updateTitle(title);
+  }
 
   submit(form: NgForm) {
-    this.create.emit(this.draft);
+    this.sessionsService.addSession(this.draft());
+    this.draftService.reset();
     form.resetForm({ title: '' });
   }
 }
