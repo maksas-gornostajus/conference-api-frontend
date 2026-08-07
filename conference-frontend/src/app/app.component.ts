@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { SessionDraftService } from './core/services/session-draft.service';
+import { Component, OnInit, inject } from '@angular/core';
 import { SessionsService } from './core/services/sessions.service';
 import { SessionFormComponent } from './features/sessions/session-form/session-form.component';
 import { SessionListComponent } from './features/sessions/session-list/session-list.component';
@@ -10,11 +9,17 @@ import { SessionListComponent } from './features/sessions/session-list/session-l
   styleUrl: './app.component.css',
   imports: [SessionListComponent, SessionFormComponent],
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   private readonly sessionsService = inject(SessionsService);
-  private readonly draftService = inject(SessionDraftService);
 
   title = 'Conference Planner';
   state = this.sessionsService.state;
-  hasDraft = this.draftService.hasDraft;
+
+  ngOnInit() {
+    this.loadSessions();
+  }
+
+  loadSessions() {
+    this.sessionsService.loadSessions();
+  }
 }

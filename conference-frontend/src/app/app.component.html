@@ -1,11 +1,20 @@
 <main>
   <h1>{{ title }}</h1>
   @let currentState = state();
-  @if (currentState.status === 'loaded') {
-    <app-session-list [sessions]="currentState.sessions"/>
-  }
-  @if (hasDraft()) {
-    <p>Unsaved session draft</p>
+  @switch (currentState.status) {
+    @case ('loading') {
+      <p>Loading sessions...</p>
+    }
+    @case ('empty') {
+      <p>No sessions yet. Add the first one below.</p>
+    }
+    @case ('error') {
+      <p>{{ currentState.message }}</p>
+      <button type="button" (click)="loadSessions()">Try again</button>
+    }
+    @case ('loaded') {
+      <app-session-list [sessions]="currentState.sessions"/>
+    }
   }
   <app-session-form />
 </main>

@@ -2,14 +2,10 @@
   <p>{{ message }}</p>
 </ng-template>
 
-@if (sessions().length === 0) {
-  <ng-container [ngTemplateOutlet]="emptyMessage" [ngTemplateOutletContext]="{ $implicit: 'No sessions' }"></ng-container>
-} @else {
-  <ul>
-    @for (session of sessions(); track session.id) {
-      <li>
-        <app-session-card [session]="session" [emptyMessage]="emptyMessage" />
-      </li>
-    }
-  </ul>
-}
+<ul>
+  @for (session of sessions(); track session.id) {
+    <li>
+      <app-session-card [session]="session" [emptyMessage]="emptyMessage" />
+    </li>
+  }
+</ul>
