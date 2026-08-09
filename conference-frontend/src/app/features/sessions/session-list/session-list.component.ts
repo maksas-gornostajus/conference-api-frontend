@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { SessionResponse } from '../../../core/models/session.model';
+import { SessionResponse } from '../models/session.model';
 import { SessionCardComponent } from '../session-card/session-card.component';
 
 @Component({

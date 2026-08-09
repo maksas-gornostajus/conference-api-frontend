@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { Observable } from 'rxjs';
-import { AppError } from '../models/app-error.model';
+import { Observable, firstValueFrom } from 'rxjs';
+import { AppError } from '../../../core/models/app-error.model';
 import { SessionCreate, SessionResponse } from '../models/session.model';
 import { SessionListState } from '../models/ui-state.model';
 import { ConferenceApiService } from './conference-api.service';
@@ -27,6 +27,19 @@ export class SessionsService {
 
   createSession(draft: SessionCreate): Observable<SessionResponse> {
     return this.api.createSession(draft);
+  }
+
+  getSessionById(id: number): Observable<SessionResponse> {
+    return this.api.getSessionById(id);
+  }
+
+  async sessionExists(id: number): Promise<boolean> {
+    try {
+      await firstValueFrom(this.api.getSessionById(id));
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   private toListState(sessions: SessionResponse[]): SessionListState {

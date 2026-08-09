@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AppError } from '../../../core/models/app-error.model';
-import { SessionsService } from '../../../core/services/sessions.service';
+import { SessionsService } from '../services/sessions.service';
 
 @Component({
   selector: 'app-session-form',
@@ -18,6 +18,8 @@ export class SessionFormComponent {
 
   readonly submitting = signal(false);
   readonly generalError = signal<string | null>(null);
+
+  readonly created = output();
 
   submit() {
     if (this.form.invalid) {
@@ -38,7 +40,7 @@ export class SessionFormComponent {
   private handleSuccess() {
     this.submitting.set(false);
     this.form.reset();
-    this.sessionsService.loadSessions();
+    this.created.emit();
   }
 
   private handleError(error: AppError) {

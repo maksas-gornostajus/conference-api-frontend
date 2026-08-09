@@ -1,0 +1,42 @@
+<button type="button" (click)="goBackToList()">&larr; Back to all sessions</button>
+
+@let currentState = state();
+@switch (currentState.status) {
+  @case ('loading') {
+    <p>Loading session...</p>
+  }
+  @case ('error') {
+    <p>{{ currentState.message }}</p>
+  }
+  @case ('loaded') {
+    @let session = currentState.session;
+    <article>
+      <h2>{{ session.title }}</h2>
+
+      <p><strong>Track:</strong> {{ session.track.name ?? 'No track' }}</p>
+
+      @if (session.startTime && session.endTime) {
+        <p>
+          <strong>Time:</strong>
+          {{ session.startTime | date: 'HH:mm' }} - {{ session.endTime | date: 'HH:mm' }}
+          ({{ session.duration | readableDuration }})
+        </p>
+      } @else {
+        <p><strong>Time:</strong> not scheduled yet</p>
+      }
+
+      @if (session.abstract) {
+        <p>{{ session.abstract }}</p>
+      }
+
+      <h3>Speakers</h3>
+      <ul>
+        @for (speaker of session.speakers; track speaker.id) {
+          <li>{{ speaker.name }}</li>
+        } @empty {
+          <li>No speakers assigned yet</li>
+        }
+      </ul>
+    </article>
+  }
+}
