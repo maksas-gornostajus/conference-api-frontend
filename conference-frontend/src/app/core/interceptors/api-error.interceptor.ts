@@ -1,6 +1,6 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
-import { AppError } from '../models/app-error.model';
+import { AppError, FieldErrors, ServerValidationErrors } from '../models/app-error.model';
 
 export const apiErrorInterceptor: HttpInterceptorFn = (request, next) => {
   return next(request).pipe(
@@ -13,8 +13,7 @@ function toAppError(error: HttpErrorResponse): AppError {
     return { message: 'Cannot reach the server. Is the API running?', fieldErrors: {} };
   }
 
-  const responseBody = error.error;
-  const validationErrors = responseBody?.errors;
+  const validationErrors = error.error?.errors;
   if (error.status === 400 && validationErrors) {
     return { message: 'Please fix the errors below.', fieldErrors: toFieldErrors(validationErrors) };
   }
@@ -22,12 +21,12 @@ function toAppError(error: HttpErrorResponse): AppError {
   return { message: `Something went wrong (HTTP ${error.status}).`, fieldErrors: {} };
 }
 
-function toFieldErrors(validationErrors: Record<string, string[]>): Record<string, string> {
-  const fieldErrors: Record<string, string> = {};
+function toFieldErrors(serverErrors: ServerValidationErrors): FieldErrors {
+  const fieldErrors: FieldErrors = {};
 
-  for (const field of Object.keys(validationErrors)) {
-    const camelCaseField = field.charAt(0).toLowerCase() + field.slice(1);
-    fieldErrors[camelCaseField] = validationErrors[field].join(' ');
+  for (const fieldName of Object.keys(serverErrors)) {
+    const nameInCamelCase = fieldName.charAt(0).toLowerCase() + fieldName.slice(1);
+    fieldErrors[nameInCamelCase] = serverErrors[fieldName].join(' ');
   }
 
   return fieldErrors;
