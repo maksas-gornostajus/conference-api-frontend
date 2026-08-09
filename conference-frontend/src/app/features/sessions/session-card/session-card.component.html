@@ -1,6 +1,10 @@
+<ng-template #noSpeakers>
+  <li>No speakers</li>
+</ng-template>
+
 <article [ngClass]="{ muted: !hasScheduledTime() }">
   <h3>{{ session().title }}</h3>
-  <p>{{ session().track.name }}</p>
+  <p>{{ session().track.name ?? 'No track' }}</p>
   @if (hasScheduledTime()) {
     <p>{{ session().startTime | date: 'HH:mm' }} - {{ session().endTime | date: 'HH:mm' }} ({{ session().duration | readableDuration }})</p>
   } @else {
@@ -10,9 +14,7 @@
     @for (speaker of session().speakers; track speaker.id) {
       <li>{{ speaker.name }}</li>
     } @empty {
-      <li>
-        <ng-container [ngTemplateOutlet]="emptyMessage()" [ngTemplateOutletContext]="{ $implicit: 'No speakers' }"></ng-container>
-      </li>
+      <ng-container [ngTemplateOutlet]="noSpeakers" />
     }
   </ul>
 </article>

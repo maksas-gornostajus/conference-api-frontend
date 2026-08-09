@@ -45,9 +45,14 @@ export class SessionFormComponent {
     this.submitting.set(false);
     this.generalError.set(error.message);
 
-    for (const field of Object.keys(error.fieldErrors)) {
-      const control = this.form.get(field);
-      control?.setErrors({ server: error.fieldErrors[field] });
+    const titleError = error.fieldErrors['title'];
+    if (titleError) {
+      this.form.controls.title.setErrors({ server: titleError });
+    }
+
+    const abstractError = error.fieldErrors['abstract'];
+    if (abstractError) {
+      this.form.controls.abstract.setErrors({ server: abstractError });
     }
   }
 }

@@ -15,8 +15,13 @@ export class SessionsService {
   loadSessions() {
     this.writableState.set({ status: 'loading' });
     this.api.getSessions().subscribe({
-      next: sessions => this.writableState.set(this.toListState(sessions)),
-      error: (error: AppError) => this.writableState.set({ status: 'error', message: error.message }),
+      next: sessions => {
+        const newState = this.toListState(sessions);
+        this.writableState.set(newState);
+      },
+      error: (error: AppError) => {
+        this.writableState.set({ status: 'error', message: error.message });
+      },
     });
   }
 
@@ -25,7 +30,8 @@ export class SessionsService {
   }
 
   private toListState(sessions: SessionResponse[]): SessionListState {
-    if (sessions.length === 0) {
+    const hasNoSessions = sessions.length === 0;
+    if (hasNoSessions) {
       return { status: 'empty' };
     }
     return { status: 'loaded', sessions };

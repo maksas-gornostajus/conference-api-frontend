@@ -1,11 +1,7 @@
-<ng-template #emptyMessage let-message>
-  <p>{{ message }}</p>
-</ng-template>
-
 <ul>
   @for (session of sessions(); track session.id) {
     <li>
-      <app-session-card [session]="session" [emptyMessage]="emptyMessage" />
+      <app-session-card [session]="session" />
     </li>
   }
 </ul>
