@@ -1,42 +1,39 @@
-import { Injectable, signal } from '@angular/core';
-import { mockSessions, mockTracks } from '../mock/mock-data';
+import { Injectable, inject, signal } from '@angular/core';
+import { Observable } from 'rxjs';
+import { AppError } from '../models/app-error.model';
 import { SessionCreate, SessionResponse } from '../models/session.model';
 import { SessionListState } from '../models/ui-state.model';
+import { ConferenceApiService } from './conference-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class SessionsService {
-  private readonly writableState = signal<SessionListState>({
-    status: 'loaded',
-    sessions: mockSessions,
-  });
+  private readonly api = inject(ConferenceApiService);
+  private readonly writableState = signal<SessionListState>({ status: 'loading' });
 
   readonly state = this.writableState.asReadonly();
 
-  addSession(draft: SessionCreate) {
-    const currentState = this.writableState();
-
-    if (currentState.status !== 'loaded') {
-      return;
-    }
-
-    const createdSession = this.buildSessionFrom(draft, currentState.sessions.length + 1);
-    this.writableState.set({
-      status: 'loaded',
-      sessions: [...currentState.sessions, createdSession],
+  loadSessions() {
+    this.writableState.set({ status: 'loading' });
+    this.api.getSessions().subscribe({
+      next: sessions => {
+        const newState = this.toListState(sessions);
+        this.writableState.set(newState);
+      },
+      error: (error: AppError) => {
+        this.writableState.set({ status: 'error', message: error.message });
+      },
     });
   }
 
-  private buildSessionFrom(draft: SessionCreate, id: number): SessionResponse {
-    return {
-      id,
-      title: draft.title,
-      abstract: draft.abstract ?? null,
-      startTime: draft.startTime ?? null,
-      endTime: draft.endTime ?? null,
-      duration: '00:45:00',
-      trackId: null,
-      track: mockTracks[0],
-      speakers: [],
-    };
+  createSession(draft: SessionCreate): Observable<SessionResponse> {
+    return this.api.createSession(draft);
+  }
+
+  private toListState(sessions: SessionResponse[]): SessionListState {
+    const hasNoSessions = sessions.length === 0;
+    if (hasNoSessions) {
+      return { status: 'empty' };
+    }
+    return { status: 'loaded', sessions };
   }
 }

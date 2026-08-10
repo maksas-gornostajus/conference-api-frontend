@@ -1,8 +1,31 @@
 <h2>New session</h2>
-<form #sessionForm="ngForm" (ngSubmit)="submit(sessionForm)">
-  <input name="title" [(ngModel)]="draft.title" required #titleField="ngModel"/>
-  @if (titleField.invalid && titleField.touched) {
+<form [formGroup]="form" (ngSubmit)="submit()">
+  @let titleControl = form.controls.title;
+  <label for="title">Title</label>
+  <input id="title" formControlName="title"/>
+  @if (titleControl.touched && titleControl.hasError('required')) {
     <p>Title is required</p>
   }
-  <button type="submit" [disabled]="sessionForm.invalid">Add</button>
+  @if (titleControl.hasError('server')) {
+    <p>{{ titleControl.getError('server') }}</p>
+  }
+
+  @let abstractControl = form.controls.abstract;
+  <label for="abstract">Abstract</label>
+  <textarea id="abstract" formControlName="abstract"></textarea>
+  @if (abstractControl.hasError('server')) {
+    <p>{{ abstractControl.getError('server') }}</p>
+  }
+
+  @if (generalError(); as message) {
+    <p>{{ message }}</p>
+  }
+
+  <button type="submit" [disabled]="submitting()">
+    @if (submitting()) {
+      Adding...
+    } @else {
+      Add
+    }
+  </button>
 </form>
