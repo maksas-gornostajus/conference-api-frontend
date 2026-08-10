@@ -6,7 +6,11 @@
   <h3>{{ session().title }}</h3>
   <p>{{ session().track.name ?? 'No track' }}</p>
   @if (hasScheduledTime()) {
-    <p>{{ session().startTime | date: 'HH:mm' }} - {{ session().endTime | date: 'HH:mm' }} ({{ session().duration | readableDuration }})</p>
+    <p>
+      {{ session().startTime | date: 'HH:mm' }} - {{ session().endTime | date: 'HH:mm' }} ({{
+        session().duration | readableDuration
+      }})
+    </p>
   } @else {
     <p>Not scheduled yet</p>
   }

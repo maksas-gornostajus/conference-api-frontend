@@ -27,7 +27,7 @@ export class SessionDetailPageComponent implements OnInit {
 
   loadSession(id: number) {
     this.sessionsService.getSessionById(id).subscribe({
-      next: session => this.state.set({ status: 'loaded', session }),
+      next: (session) => this.state.set({ status: 'loaded', session }),
       error: (error: AppError) => this.state.set({ status: 'error', message: error.message }),
     });
   }

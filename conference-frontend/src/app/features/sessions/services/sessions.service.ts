@@ -15,7 +15,7 @@ export class SessionsService {
   loadSessions() {
     this.writableState.set({ status: 'loading' });
     this.api.getSessions().subscribe({
-      next: sessions => {
+      next: (sessions) => {
         const newState = this.toListState(sessions);
         this.writableState.set(newState);
       },

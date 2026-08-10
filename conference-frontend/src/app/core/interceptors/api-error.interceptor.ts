@@ -7,7 +7,7 @@ export const apiErrorInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: HttpErrorResponse) => {
       const appError = toAppError(error);
       return throwError(() => appError);
-    })
+    }),
   );
 };
 
@@ -18,7 +18,10 @@ function toAppError(error: HttpErrorResponse): AppError {
 
   const validationErrors = error.error?.errors;
   if (error.status === 400 && validationErrors) {
-    return { message: 'Please fix the errors below.', fieldErrors: toFieldErrors(validationErrors) };
+    return {
+      message: 'Please fix the errors below.',
+      fieldErrors: toFieldErrors(validationErrors),
+    };
   }
 
   return { message: `Something went wrong (HTTP ${error.status}).`, fieldErrors: {} };
