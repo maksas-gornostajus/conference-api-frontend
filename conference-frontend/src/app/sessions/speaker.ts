@@ -1,4 +1,4 @@
-import { Session } from './session.model';
+import { Session } from './session';
 
 export interface Speaker {
   readonly id: number;

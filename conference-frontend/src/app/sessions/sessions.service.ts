@@ -1,8 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
-import { AppError } from '../../../core/models/app-error.model';
-import { SessionCreate, SessionResponse } from '../models/session.model';
-import { SessionListState } from '../models/ui-state.model';
+import { AppError } from '../app-error';
+import { SessionCreate, SessionResponse } from './session';
+import { SessionListState } from './ui-state';
 import { ConferenceApiService } from './conference-api.service';
 
 @Injectable({ providedIn: 'root' })

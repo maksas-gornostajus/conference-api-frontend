@@ -1,4 +1,4 @@
-import { SessionResponse } from './session.model';
+import { SessionResponse } from './session';
 
 export type SessionListState =
   | { status: 'empty' }

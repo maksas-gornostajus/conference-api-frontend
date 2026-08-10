@@ -1,14 +1,14 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SessionsService } from '../services/sessions.service';
-import { SessionListComponent } from '../session-list/session-list.component';
+import { SessionsService } from '../sessions.service';
+import { SessionList } from '../session-list/session-list';
 
 @Component({
   selector: 'app-session-list-page',
-  templateUrl: './session-list-page.component.html',
-  imports: [RouterLink, SessionListComponent],
+  templateUrl: './session-list-page.html',
+  imports: [RouterLink, SessionList],
 })
-export class SessionListPageComponent implements OnInit {
+export class SessionListPage implements OnInit {
   private readonly sessionsService = inject(SessionsService);
 
   readonly state = this.sessionsService.state;

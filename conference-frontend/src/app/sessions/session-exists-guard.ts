@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { SessionsService } from '../services/sessions.service';
+import { SessionsService } from './sessions.service';
 
 export const sessionExistsGuard: CanActivateFn = async (route) => {
   const sessionsService = inject(SessionsService);

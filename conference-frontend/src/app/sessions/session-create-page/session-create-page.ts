@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { SessionFormComponent } from '../session-form/session-form.component';
+import { SessionForm } from '../session-form/session-form';
 
 @Component({
   selector: 'app-session-create-page',
-  templateUrl: './session-create-page.component.html',
-  imports: [RouterLink, SessionFormComponent],
+  templateUrl: './session-create-page.html',
+  imports: [RouterLink, SessionForm],
 })
-export class SessionCreatePageComponent {
+export class SessionCreatePage {
   private readonly router = inject(Router);
 
   onSessionCreated() {

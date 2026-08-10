@@ -1,17 +1,17 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AppError } from '../../../core/models/app-error.model';
-import { SessionDetailState } from '../models/ui-state.model';
-import { SessionsService } from '../services/sessions.service';
-import { ReadableDurationPipe } from '../../../shared/readable-duration.pipe';
+import { AppError } from '../../app-error';
+import { SessionDetailState } from '../ui-state';
+import { SessionsService } from '../sessions.service';
+import { ReadableDurationPipe } from '../../readable-duration-pipe';
 
 @Component({
   selector: 'app-session-detail-page',
-  templateUrl: './session-detail-page.component.html',
+  templateUrl: './session-detail-page.html',
   imports: [DatePipe, ReadableDurationPipe],
 })
-export class SessionDetailPageComponent implements OnInit {
+export class SessionDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly sessionsService = inject(SessionsService);

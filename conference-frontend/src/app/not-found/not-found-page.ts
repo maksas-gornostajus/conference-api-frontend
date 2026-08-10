@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-not-found-page',
-  templateUrl: './not-found-page.component.html',
+  templateUrl: './not-found-page.html',
   imports: [RouterLink],
 })
-export class NotFoundPageComponent {}
+export class NotFoundPage {}

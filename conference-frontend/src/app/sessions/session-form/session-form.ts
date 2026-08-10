@@ -1,14 +1,14 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AppError } from '../../../core/models/app-error.model';
-import { SessionsService } from '../services/sessions.service';
+import { AppError } from '../../app-error';
+import { SessionsService } from '../sessions.service';
 
 @Component({
   selector: 'app-session-form',
-  templateUrl: './session-form.component.html',
+  templateUrl: './session-form.html',
   imports: [ReactiveFormsModule],
 })
-export class SessionFormComponent {
+export class SessionForm {
   private readonly sessionsService = inject(SessionsService);
 
   readonly form = new FormGroup({
