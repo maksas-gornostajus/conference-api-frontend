@@ -1,13 +1,13 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
-import { AppError, FieldErrors, ServerValidationErrors } from '../models/app-error.model';
+import { AppError, FieldErrors, ServerValidationErrors } from './app-error';
 
 export const apiErrorInterceptor: HttpInterceptorFn = (request, next) => {
   return next(request).pipe(
     catchError((error: HttpErrorResponse) => {
       const appError = toAppError(error);
       return throwError(() => appError);
-    })
+    }),
   );
 };
 
@@ -18,7 +18,10 @@ function toAppError(error: HttpErrorResponse): AppError {
 
   const validationErrors = error.error?.errors;
   if (error.status === 400 && validationErrors) {
-    return { message: 'Please fix the errors below.', fieldErrors: toFieldErrors(validationErrors) };
+    return {
+      message: 'Please fix the errors below.',
+      fieldErrors: toFieldErrors(validationErrors),
+    };
   }
 
   return { message: `Something went wrong (HTTP ${error.status}).`, fieldErrors: {} };

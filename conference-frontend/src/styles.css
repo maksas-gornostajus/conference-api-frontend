@@ -23,6 +23,44 @@ main {
   padding: 2rem 1rem;
 }
 
+header {
+  padding-top: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  margin: 0 0 1rem;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-bottom: 1.25rem;
+}
+
+nav a {
+  padding: 0.4rem 1rem;
+  color: var(--foreground);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  border-color: var(--border);
+}
+
+nav a.active {
+  color: var(--background);
+  background: var(--foreground);
+  border-color: var(--foreground);
+}
+
+main a {
+  color: var(--foreground);
+}
+
 h1 {
   font-size: 2.2rem;
   font-weight: 600;

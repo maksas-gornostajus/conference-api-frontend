@@ -1,8 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { Observable } from 'rxjs';
-import { AppError } from '../models/app-error.model';
-import { SessionCreate, SessionResponse } from '../models/session.model';
-import { SessionListState } from '../models/ui-state.model';
+import { Observable, firstValueFrom } from 'rxjs';
+import { AppError } from '../app-error';
+import { SessionCreate, SessionResponse } from './session';
+import { SessionListState } from './ui-state';
 import { ConferenceApiService } from './conference-api.service';
 
 @Injectable({ providedIn: 'root' })
@@ -15,7 +15,7 @@ export class SessionsService {
   loadSessions() {
     this.writableState.set({ status: 'loading' });
     this.api.getSessions().subscribe({
-      next: sessions => {
+      next: (sessions) => {
         const newState = this.toListState(sessions);
         this.writableState.set(newState);
       },
@@ -27,6 +27,19 @@ export class SessionsService {
 
   createSession(draft: SessionCreate): Observable<SessionResponse> {
     return this.api.createSession(draft);
+  }
+
+  getSessionById(id: number): Observable<SessionResponse> {
+    return this.api.getSessionById(id);
+  }
+
+  async sessionExists(id: number): Promise<boolean> {
+    try {
+      await firstValueFrom(this.api.getSessionById(id));
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   private toListState(sessions: SessionResponse[]): SessionListState {

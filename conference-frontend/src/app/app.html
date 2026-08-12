@@ -1,0 +1,14 @@
+<header>
+  <h1>{{ title }}</h1>
+
+  <nav>
+    <a routerLink="/sessions" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Sessions</a
+    >
+    <a routerLink="/sessions/new" routerLinkActive="active">New session</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>

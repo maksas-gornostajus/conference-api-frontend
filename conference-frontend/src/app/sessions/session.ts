@@ -1,5 +1,5 @@
-import { Track } from './track.model';
-import { Speaker } from './speaker.model';
+import { Track } from './track';
+import { Speaker } from './speaker';
 
 export interface Session {
   readonly id: number;
