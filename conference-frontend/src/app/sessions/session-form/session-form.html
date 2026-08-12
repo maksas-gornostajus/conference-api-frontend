@@ -2,7 +2,7 @@
 <form [formGroup]="form" (ngSubmit)="submit()">
   @let titleControl = form.controls.title;
   <label for="title">Title</label>
-  <input id="title" formControlName="title"/>
+  <input id="title" formControlName="title" />
   @if (titleControl.touched && titleControl.hasError('required')) {
     <p>Title is required</p>
   }

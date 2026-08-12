@@ -1,4 +1,4 @@
-import { Session } from './session.model';
+import { Session } from './session';
 
 export interface Attendee {
   readonly id: number;

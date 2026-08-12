@@ -1,0 +1,20 @@
+<h2>Sessions</h2>
+
+<a routerLink="/sessions/new">+ Add new session</a>
+
+@let currentState = state();
+@switch (currentState.status) {
+  @case ('loading') {
+    <p>Loading sessions...</p>
+  }
+  @case ('empty') {
+    <p>No sessions yet. Add the first one!</p>
+  }
+  @case ('error') {
+    <p>{{ currentState.message }}</p>
+    <button type="button" (click)="loadSessions()">Try again</button>
+  }
+  @case ('loaded') {
+    <app-session-list [sessions]="currentState.sessions" />
+  }
+}
