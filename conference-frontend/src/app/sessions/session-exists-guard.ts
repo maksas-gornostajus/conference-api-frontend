@@ -1,8 +1,9 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { map } from 'rxjs';
 import { SessionsService } from './sessions.service';
 
-export const sessionExistsGuard: CanActivateFn = async (route) => {
+export const sessionExistsGuard: CanActivateFn = (route) => {
   const sessionsService = inject(SessionsService);
   const router = inject(Router);
 
@@ -17,10 +18,12 @@ export const sessionExistsGuard: CanActivateFn = async (route) => {
     return notFoundPage;
   }
 
-  const sessionExists = await sessionsService.sessionExists(id);
-  if (!sessionExists) {
-    return notFoundPage;
-  }
-
-  return true;
+  return sessionsService.sessionExists(id).pipe(
+    map((sessionExists) => {
+      if (!sessionExists) {
+        return notFoundPage;
+      }
+      return true;
+    }),
+  );
 };
